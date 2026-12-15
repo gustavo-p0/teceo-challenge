@@ -1,0 +1,13 @@
+{
+  "test": "T112",
+  "run": "R001",
+  "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
+  "candidate": "versão final (com os índices da migração)",
+  "path": "/orders?skip=0&limit=50",
+  "pairs": 10,
+  "warmup": 1,
+  "attempts": 2,
+  "cache": "Sem limpeza entre chamadas. Um servidor compilado por versão: referência na porta 3010 e candidata na 3000, mesma base com os índices da migração, ordem alternada, sem carga concorrente.",
+  "instrument": "cliente HTTP em Python (urllib), cronômetro por chamada",
+  "limitations": "Dez pares, mediana e p95 locais, condicionados ao ambiente; sem intervalo estatístico. A referência também usa o índice de order_items.order_id, criado na mesma base."
+}

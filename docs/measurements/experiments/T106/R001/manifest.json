@@ -9,7 +9,6 @@
   ],
   "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
   "candidate": "linhas memoizadas (T106/R001)",
-  "environment": "../../../../methodology/pilot.md",
   "script": "node scripts/measure/browser.mjs clicks",
   "cache": "Contexto novo por volume, p\u00e1ginas simuladas carregadas antes dos cliques. Refer\u00eancia na porta 4173, candidata na 4175.",
   "limitations": "Uma sess\u00e3o por volume, com 10 cliques e um clique adicional para contar formatos BRL. O formatador \u00e9 \u00fanico por m\u00f3dulo, ent\u00e3o o clique n\u00e3o cria nenhum. Descritivo: n\u00e3o \u00e9 a compara\u00e7\u00e3o pareada de dez pares do protocolo. Respostas simuladas; os quadros n\u00e3o medem a tela f\u00edsica."

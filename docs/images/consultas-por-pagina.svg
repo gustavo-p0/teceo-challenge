@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="200" viewBox="0 0 1100 200"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Consultas adicionais por lote completo</title>
+  <desc id="desc">Catálogo: duas consultas por produto-cor, 20 por lote de 10. Pedidos: uma consulta por pedido, 50 por lote de 50.</desc>
+  <rect width="1100" height="200" fill="white"/>
+  <path d="M20 100H1080" stroke="#d6d6d6"/>
+  <path d="M400 50h160 M400 150h400" stroke="#fc6b4b" stroke-width="32" stroke-dasharray="6 2"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#242424">
+    <g font-size="27" font-weight="bold">
+      <text x="20" y="44">Catálogo</text>
+      <text x="20" y="144">Pedidos</text>
+    </g>
+    <g font-family="monospace" font-size="21" fill="#555">
+      <text x="155" y="44">/</text>
+      <text x="155" y="144">/orders</text>
+    </g>
+    <g font-size="21">
+      <text x="20" y="75">10 produtos-cor × 2 (cor e preços)</text>
+      <text x="20" y="175">50 pedidos × 1 (itens)</text>
+      <text x="633" y="57">consultas adicionais</text>
+      <text x="873" y="157">consultas adicionais</text>
+    </g>
+    <g font-size="38" font-weight="bold">
+      <text x="580" y="63">20</text>
+      <text x="820" y="163">50</text>
+    </g>
+  </g>
+</svg>

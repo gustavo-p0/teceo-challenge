@@ -1,0 +1,378 @@
+[
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 370.231,
+          "bytes": 19283,
+          "outcome": "ok"
+        },
+        {
+          "status": 200,
+          "ms": 343.714,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 318.801,
+          "bytes": 19283,
+          "outcome": "ok"
+        },
+        {
+          "status": 200,
+          "ms": 322.847,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 299.872,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 310.004,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 344.055,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 324.703,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 318.131,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 324.214,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 301.806,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 286.911,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 289.371,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 289.095,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 363.469,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 350.108,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 352.648,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 338.263,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 291.972,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 289.009,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 304.813,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 299.661,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 330.0,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 355.224,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 333.373,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 324.984,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 303.168,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 287.757,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 300.987,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 299.127,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 322.778,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 319.253,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 333.227,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 326.441,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 289.269,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 290.181,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 299.227,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 302.328,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 323.716,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 326.05,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 328.04,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 329.853,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 308.403,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 295.327,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  }
+]

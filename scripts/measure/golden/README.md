@@ -1,6 +1,6 @@
 # Referência funcional
 
-Use a [base do piloto](../../../docs/methodology/pilot.md) e a API no commit `0a36d304fd90deb65a8c2a20d51f455e6363a54a`. Os dois endpoints recebem `skip` e `limit`. Considere a primeira página (`skip=0`), a segunda (`skip=limit`) e uma busca sem correspondência. Preserve a ordem recebida.
+Use a base do piloto e a API no commit `0a36d304fd90deb65a8c2a20d51f455e6363a54a`. Os dois endpoints recebem `skip` e `limit`. Considere a primeira página (`skip=0`), a segunda (`skip=limit`) e uma busca sem correspondência. Preserve a ordem recebida.
 
 | Rota | Limite | Filtro | Termos: amplo, específico, ausente |
 | --- | ---: | --- | --- |
@@ -17,11 +17,11 @@ Para pesquisar por e-mail, use o do primeiro cliente retornado, apenas em memór
 
 Na base restaurada, duas leituras da primeira página devolveram os mesmos valores. Nos primeiros 100 pedidos, os 302 itens em ordem física (`ORDER BY i.ctid` nesta restauração) reproduziram todos os totais e médias da API. Inverter os itens dentro de cada pedido alterou a soma em ponto flutuante de 19 pedidos. Em três, mudou pelo menos uma média arredondada. A ordem física pode mudar entre restaurações.
 
-Para repetir, use a [consulta de itens](items.sql). Some `price * quantity` em JavaScript nas duas ordens e compare `Number((total / divisor).toFixed(2))` para a quantidade de peças e o número de produtos-cor distintos. Com divisor zero, use zero.
+Para repetir, use a consulta de itens (`ORDER BY i.ctid`). Some `price * quantity` em JavaScript nas duas ordens e compare `Number((total / divisor).toFixed(2))` para a quantidade de peças e o número de produtos-cor distintos. Com divisor zero, use zero.
 
 ## Interface com respostas simuladas
 
-Na raiz do repositório, com a [interface compilada](../../../docs/methodology/pilot.md) em execução, instale o navegador para os testes:
+Na raiz do repositório, com a interface compilada em execução, instale o navegador para os testes:
 
 ```sh
 npm install --prefix scripts/measure --no-save playwright@1.66.0

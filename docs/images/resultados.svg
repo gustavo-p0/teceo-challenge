@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Resultados em uma olhada</title>
+  <desc id="desc">Catálogo: de 11,41 s para 0,09 s. Pedidos: de 53 para 4 comandos SQL. Ação em massa: de 300 UPDATE para 1. Tabela de pedidos: de 9.060 para 872 nós no DOM.</desc>
+  <rect width="1100" height="330" fill="white"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#242424">
+    <text x="20" y="38" font-size="26" font-weight="bold">TLDR · o que mudou, em números</text>
+    <g>
+      <rect x="20" y="60" width="255" height="220" rx="12" fill="#f6f6f6" stroke="#d6d6d6"/>
+      <text x="40" y="95" font-size="21" font-weight="bold">Catálogo</text>
+      <text x="40" y="118" font-size="16" fill="#555">tempo da API · mediana</text>
+      <text x="40" y="170" font-size="26" fill="#555" text-decoration="line-through">11,41 s</text>
+      <text x="40" y="226" font-size="52" font-weight="bold" fill="#fc6b4b">0,09 s</text>
+      <text x="40" y="262" font-size="16" fill="#555">T101/R003</text>
+    </g>
+    <g>
+      <rect x="295" y="60" width="255" height="220" rx="12" fill="#f6f6f6" stroke="#d6d6d6"/>
+      <text x="315" y="95" font-size="21" font-weight="bold">Pedidos</text>
+      <text x="315" y="118" font-size="16" fill="#555">comandos SQL por página</text>
+      <text x="315" y="170" font-size="26" fill="#555" text-decoration="line-through">53</text>
+      <text x="315" y="226" font-size="52" font-weight="bold" fill="#fc6b4b">4</text>
+      <text x="315" y="262" font-size="16" fill="#555">T102/R001</text>
+    </g>
+    <g>
+      <rect x="570" y="60" width="255" height="220" rx="12" fill="#f6f6f6" stroke="#d6d6d6"/>
+      <text x="590" y="95" font-size="21" font-weight="bold">Ação em massa</text>
+      <text x="590" y="118" font-size="16" fill="#555">UPDATE para 300 pedidos</text>
+      <text x="590" y="170" font-size="26" fill="#555" text-decoration="line-through">300</text>
+      <text x="590" y="226" font-size="52" font-weight="bold" fill="#fc6b4b">1</text>
+      <text x="590" y="262" font-size="16" fill="#555">T104/R001</text>
+    </g>
+    <g>
+      <rect x="845" y="60" width="235" height="220" rx="12" fill="#f6f6f6" stroke="#d6d6d6"/>
+      <text x="865" y="95" font-size="21" font-weight="bold">Tabela de pedidos</text>
+      <text x="865" y="118" font-size="16" fill="#555">nós no DOM · 300 linhas</text>
+      <text x="865" y="170" font-size="26" fill="#555" text-decoration="line-through">9.060</text>
+      <text x="865" y="226" font-size="52" font-weight="bold" fill="#fc6b4b">872</text>
+      <text x="865" y="262" font-size="16" fill="#555">T107/R001</text>
+    </g>
+    <text x="20" y="312" font-size="16" fill="#555">Mesma base (7 milhões de produtos-cor, 1 milhão de pedidos) e mesmo contrato da API. Códigos: veja “Como as medições foram feitas”.</text>
+  </g>
+</svg>
