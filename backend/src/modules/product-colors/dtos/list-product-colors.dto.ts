@@ -7,5 +7,5 @@ export interface ListProductColorsDTO {
   updatedAt: Date;
   product: Product;
   color: Color;
-  price: number;
+  price: number | null;
 }

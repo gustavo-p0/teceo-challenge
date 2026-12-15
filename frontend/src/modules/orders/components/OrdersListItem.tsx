@@ -7,6 +7,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { type Ref, memo } from 'react';
 import useMoney from '../../../hooks/useMoney';
 import theme from '../../../theme/theme';
 import type { OrderStatus } from '../enums/orderStatus.enum';
@@ -16,13 +17,17 @@ import OrderStatusDot from './OrderStatusDot';
 import { coolToggledAnimation } from './orderListItem.styles';
 
 interface OrdersListItemProps {
+  ref?: Ref<HTMLTableRowElement>;
+  'data-index'?: number;
   item: ListItem;
-  onChangeStatus: (newStatus: OrderStatus) => void;
+  onChangeStatus: (newStatus: OrderStatus, orderId: string) => void;
   isToggled: boolean;
   onToggle: (orderId: string) => void;
 }
 
 const OrdersListItem = ({
+  ref,
+  'data-index': dataIndex,
   item,
   onChangeStatus,
   isToggled,
@@ -32,6 +37,8 @@ const OrdersListItem = ({
 
   return (
     <TableRow
+      ref={ref}
+      data-index={dataIndex}
       sx={{
         '&:last-child td, &:last-child th': { border: 0 },
         backgroundColor: isToggled
@@ -77,7 +84,7 @@ const OrdersListItem = ({
           variant="filled"
           size="small"
           value={item.status}
-          onChange={e => onChangeStatus(e.target.value)}
+          onChange={e => onChangeStatus(e.target.value, item.id)}
           MenuProps={{
             PaperProps: {
               sx: { ...(isToggled && coolToggledAnimation) },
@@ -108,4 +115,4 @@ const OrdersListItem = ({
   );
 };
 
-export default OrdersListItem;
+export default memo(OrdersListItem);

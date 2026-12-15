@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, SelectQueryBuilder } from 'typeorm';
 import Page from '../../../commons/dtos/page.dto';
+import OrderItem from '../order-items/order-items.model';
 import OrderItemsService from '../order-items/order-items.service';
 import { ListOrdersDTO } from './dtos/list-orders.dto';
 import ListOrdersFilter from './dtos/list-orders.filter';
@@ -37,13 +38,25 @@ export default class OrdersService {
   private async getOrdersWithTotals(orders: Order[]): Promise<ListOrdersDTO[]> {
     const ordersWithTotals: ListOrdersDTO[] = [];
 
-    for (const order of orders) {
-      const orderItems = await this.orderItemsService
+    const itemsByOrder = new Map<string, OrderItem[]>();
+    if (orders.length > 0) {
+      const allItems = await this.orderItemsService
         .createQueryBuilder('orderItem')
+        .leftJoin('orderItem.order', 'order')
+        .addSelect('order.id')
         .leftJoinAndSelect('orderItem.sku', 'sku')
         .leftJoinAndSelect('sku.productColor', 'productColor')
-        .where('orderItem.order.id = :orderId', { orderId: order.id })
+        .where('order.id IN (:...orderIds)', { orderIds: orders.map((order) => order.id) })
         .getMany();
+      for (const item of allItems) {
+        const items = itemsByOrder.get(item.order.id) ?? [];
+        items.push(item);
+        itemsByOrder.set(item.order.id, items);
+      }
+    }
+
+    for (const order of orders) {
+      const orderItems = itemsByOrder.get(order.id) ?? [];
 
       let totalValue = 0;
       orderItems.forEach((orderItem) => {
@@ -55,16 +68,13 @@ export default class OrdersService {
         totalQuantity += Number(orderItem.quantity);
       });
 
-      const orderProductColorIds: string[] = [];
+      const orderProductColorIds = new Set<string>();
       orderItems.forEach((orderItem) => {
         if (orderItem.sku) {
-          const productColorId = orderItem.sku.productColor.id;
-          if (!orderProductColorIds.includes(productColorId)) {
-            orderProductColorIds.push(productColorId);
-          }
+          orderProductColorIds.add(orderItem.sku.productColor.id);
         }
       });
-      const totalProductColors = orderProductColorIds.length;
+      const totalProductColors = orderProductColorIds.size;
 
       const averageValuePerUnit = totalQuantity
         ? parseFloat((totalValue / totalQuantity).toFixed(2))
@@ -93,8 +103,9 @@ export default class OrdersService {
   }
 
   async batchUpdate(orderIds: string[], order: Partial<Order>): Promise<void> {
-    for (const orderId of orderIds) {
-      await this.update(orderId, order);
+    if (orderIds.length === 0) {
+      return;
     }
+    await this.repository.update(orderIds, order);
   }
 }

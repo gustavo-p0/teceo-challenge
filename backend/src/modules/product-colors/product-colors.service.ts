@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, SelectQueryBuilder } from 'typeorm';
 import Page from '../../../commons/dtos/page.dto';
+import Sku from '../skus/skus.model';
 import { ListProductColorsDTO } from './dtos/list-product-colors.dto';
 import ListProductColorsFilter from './dtos/list-product-colors.filter';
 import ProductColor from './product-colors.model';
@@ -18,56 +19,84 @@ export default class ProductColorsService {
   }
 
   async list(filter: ListProductColorsFilter): Promise<Page<ListProductColorsDTO>> {
-    const queryBuilder = this.createQueryBuilder()
-      .leftJoinAndSelect('productColor.product', 'product')
-      .orderBy('product.name', 'ASC')
-      .addOrderBy('productColor.id', 'ASC');
-
-    filter.paginate(queryBuilder);
-    filter.createWhere(queryBuilder);
-
-    const [productColors, total] = await queryBuilder.getManyAndCount();
-    const productColorsWithColors = await this.getColorsForProductColors(productColors);
-    const productColorsWithPrices = await this.getPricesForProductColors(productColorsWithColors);
-
+    const [productColors, total] = await Promise.all([this.page(filter), this.count(filter)]);
+    const productColorsWithPrices = await this.getPricesForProductColors(productColors);
     return Page.of(productColorsWithPrices, total);
   }
 
-  async getColorsForProductColors(productColors: ProductColor[]) {
-    for (const productColor of productColors) {
-      const productColorWithColor = await this.createQueryBuilder()
+  private async page(filter: ListProductColorsFilter): Promise<ProductColor[]> {
+    if (!filter.limit) {
+      const queryBuilder = this.createQueryBuilder()
+        .leftJoinAndSelect('productColor.product', 'product')
         .leftJoinAndSelect('productColor.color', 'color')
-        .where('productColor.id = :id', { id: productColor.id })
-        .orderBy('lower(color.name)', 'ASC')
-        .getOneOrFail();
-
-      const correctProductColor = productColors.find((pc) => pc.id === productColor.id);
-
-      if (correctProductColor) {
-        correctProductColor.color = productColorWithColor.color;
-      }
+        .orderBy('product.name', 'ASC')
+        .addOrderBy('productColor.id', 'ASC');
+      filter.paginate(queryBuilder);
+      filter.createWhere(queryBuilder);
+      return queryBuilder.getMany();
     }
 
-    return productColors;
+    const skip = filter.skip ?? 0;
+    const params: unknown[] = [skip + filter.limit, filter.limit, skip];
+    let where = '';
+    if (filter.productCodeOrName) {
+      params.push(`%${filter.productCodeOrName}%`);
+      where = 'AND (product.code ILIKE $4 OR product.name ILIKE $4)';
+    }
+    const rows = await this.repository.query(
+      `SELECT productColor.id
+         FROM products product
+         CROSS JOIN LATERAL (
+           SELECT pc.id
+             FROM product_colors pc
+            WHERE pc.product_id = product.id
+            ORDER BY pc.id
+            LIMIT $1
+         ) productColor
+        WHERE TRUE ${where}
+        ORDER BY product.name, productColor.id
+        LIMIT $2 OFFSET $3`,
+      params,
+    );
+    const ids: string[] = rows.map((row: { id: string }) => row.id);
+    if (ids.length === 0) {
+      return [];
+    }
+    const found = await this.createQueryBuilder()
+      .leftJoinAndSelect('productColor.product', 'product')
+      .leftJoinAndSelect('productColor.color', 'color')
+      .where('productColor.id IN (:...ids)', { ids })
+      .getMany();
+    const byId = new Map(found.map((productColor) => [productColor.id, productColor]));
+    return ids.map((id) => byId.get(id)).filter((productColor): productColor is ProductColor => !!productColor);
+  }
+
+  private async count(filter: ListProductColorsFilter): Promise<number> {
+    const queryBuilder = this.createQueryBuilder().select('COUNT(*)', 'total');
+    if (filter.productCodeOrName) {
+      queryBuilder.innerJoin('productColor.product', 'product');
+      filter.createWhere(queryBuilder);
+    }
+    const row = await queryBuilder.getRawOne<{ total: string }>();
+    return Number(row?.total ?? 0);
   }
 
   async getPricesForProductColors(productColors: ProductColor[]): Promise<ListProductColorsDTO[]> {
-    const productColorsWithPrices: ListProductColorsDTO[] = [];
-
-    for (const productColor of productColors) {
-      const productColorWithPrices = await this.createQueryBuilder()
-        .leftJoinAndSelect('productColor.skus', 'sku')
-        .where('productColor.id = :id', { id: productColor.id })
-        .getMany();
-
-      const skuPrices = productColorWithPrices.flatMap((pc) => pc.skus.map((sku) => sku.price));
-
-      productColorsWithPrices.push({
-        ...productColor,
-        price: Math.min(...skuPrices),
-      });
+    if (productColors.length === 0) {
+      return [];
     }
-
-    return productColorsWithPrices;
+    const rows = await this.repository.manager
+      .createQueryBuilder()
+      .select('sku.product_color_id', 'productColorId')
+      .addSelect('MIN(sku.price)', 'price')
+      .from(Sku, 'sku')
+      .where('sku.product_color_id IN (:...ids)', { ids: productColors.map((pc) => pc.id) })
+      .groupBy('sku.product_color_id')
+      .getRawMany<{ productColorId: string; price: string }>();
+    const minPrices = new Map(rows.map((row) => [row.productColorId, Number(row.price)]));
+    return productColors.map((productColor) => ({
+      ...productColor,
+      price: minPrices.get(productColor.id) ?? null,
+    }));
   }
 }

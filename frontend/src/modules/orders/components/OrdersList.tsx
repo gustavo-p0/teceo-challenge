@@ -12,10 +12,12 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { useMemo } from 'react';
+import { useWindowVirtualizer } from '@tanstack/react-virtual';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import useInfiniteScroll from '../../../hooks/useInfiniteScroll';
 import useOrdersList from '../hooks/useOrdersList';
 import { OrderDTO } from '../interfaces/order.dto';
+import type { ListItem } from '../interfaces/orders-list-item.interface';
 import OrdersListItem from './OrdersListItem';
 
 const OrdersList = () => {
@@ -30,16 +32,54 @@ const OrdersList = () => {
     selectedOrderIds,
   } = useOrdersList();
 
-  const orders = useMemo(
-    () => data?.pages.flat() || ([] as OrderDTO[]),
-    [data?.pages]
-  );
+  const itemCache = useRef(new Map<string, { dto: OrderDTO; item: ListItem }>());
+  const items = useMemo(() => {
+    const next = new Map<string, { dto: OrderDTO; item: ListItem }>();
+    const list = (data?.pages.flatMap((page) => page.data) || []).map(dto => {
+      const cached = itemCache.current.get(dto.id);
+      const item = cached?.dto === dto ? cached.item : OrderDTO.toListItem(dto);
+      next.set(dto.id, { dto, item });
+      return item;
+    });
+    itemCache.current = next;
+    return list;
+  }, [data?.pages]);
 
   const loaderRef = useInfiniteScroll(
     fetchNextPage,
     !!hasNextPage,
     isFetchingNextPage
   );
+
+  const tableRef = useRef<HTMLDivElement>(null);
+  const [scrollMargin, setScrollMargin] = useState(0);
+  useLayoutEffect(() => {
+    const table = tableRef.current;
+    if (!table) {
+      return;
+    }
+    const update = () => {
+      const header = table.querySelector('thead')?.getBoundingClientRect().height ?? 0;
+      setScrollMargin(table.getBoundingClientRect().top + window.scrollY + header);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [status]);
+
+  const virtualizer = useWindowVirtualizer({
+    count: items.length,
+    estimateSize: () => 53,
+    overscan: 10,
+    scrollMargin,
+    getItemKey: index => items[index]?.id ?? index,
+  });
+  const virtualRows = virtualizer.getVirtualItems();
+  const paddingTop = virtualRows.length ? virtualRows[0].start - scrollMargin : 0;
+  const paddingBottom = virtualRows.length
+    ? virtualizer.getTotalSize() -
+      (virtualRows[virtualRows.length - 1].end - scrollMargin)
+    : 0;
 
   if (status === 'pending') {
     return (
@@ -59,7 +99,7 @@ const OrdersList = () => {
 
   return (
     <>
-      <TableContainer component={Paper} variant="outlined">
+      <TableContainer component={Paper} variant="outlined" ref={tableRef}>
         <Table size="small" aria-label="orders list">
           <TableHead>
             <TableRow>
@@ -91,17 +131,33 @@ const OrdersList = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {orders.map(order => (
-              <OrdersListItem
-                key={order.id}
-                item={OrderDTO.toListItem(order)}
-                onToggle={toggleOrderId}
-                isToggled={selectedOrderIds.includes(order.id)}
-                onChangeStatus={newStatus =>
-                  onChangeStatus(newStatus, order.id)
-                }
-              />
-            ))}
+            {paddingTop > 0 && (
+              <TableRow style={{ height: paddingTop }}>
+                <TableCell colSpan={9} style={{ border: 0, padding: 0 }} />
+              </TableRow>
+            )}
+            {virtualRows.map(({ index, key }) => {
+              const item = items[index];
+              if (!item) {
+                return null;
+              }
+              return (
+                <OrdersListItem
+                  key={key}
+                  ref={virtualizer.measureElement}
+                  data-index={index}
+                  item={item}
+                  onToggle={toggleOrderId}
+                  isToggled={selectedOrderIds.includes(item.id)}
+                  onChangeStatus={onChangeStatus}
+                />
+              );
+            })}
+            {paddingBottom > 0 && (
+              <TableRow style={{ height: paddingBottom }}>
+                <TableCell colSpan={9} style={{ border: 0, padding: 0 }} />
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </TableContainer>

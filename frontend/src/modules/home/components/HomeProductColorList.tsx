@@ -26,7 +26,7 @@ const HomeProductColorList = () => {
     return <p>error</p>;
   }
 
-  const productColors = data.pages.flat();
+  const productColors = data.pages.flatMap((page) => page.data);
 
   return (
     <>
