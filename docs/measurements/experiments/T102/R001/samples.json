@@ -1,0 +1,522 @@
+[
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 7421.73,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 892.161,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 5123.687,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 5122.424,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 450.158,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 471.094,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "warmup": {
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 431.388,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 5536.708,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 390.017,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 356.543,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 6082.218,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 5005.445,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 5744.336,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 1163.515,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 7695.596,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 6707.167,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 1290.32,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 1074.447,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "warmup": {
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 662.691,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 5343.865,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 552.183,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 463.134,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4923.753,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 5024.74,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 5018.401,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 887.501,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4994.671,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4966.208,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 614.862,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 506.314,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "warmup": {
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 353.745,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 4850.877,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 367.293,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 360.447,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4790.655,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4890.19,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 4842.372,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 886.667,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4879.567,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4811.723,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 561.655,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 510.372,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "warmup": {
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 371.755,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 4686.327,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 353.466,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 364.56,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4557.942,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4643.131,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "baseline",
+      "candidate"
+    ],
+    "warmup": {
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 4565.508,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 798.954,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4525.522,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4517.469,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 540.797,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 459.237,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "order": [
+      "candidate",
+      "baseline"
+    ],
+    "warmup": {
+      "candidate": [
+        {
+          "status": 200,
+          "ms": 354.079,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ],
+      "baseline": [
+        {
+          "status": 200,
+          "ms": 4365.808,
+          "bytes": 19283,
+          "outcome": "ok"
+        }
+      ]
+    },
+    "candidate": [
+      {
+        "status": 200,
+        "ms": 357.843,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 360.172,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ],
+    "baseline": [
+      {
+        "status": 200,
+        "ms": 4360.988,
+        "bytes": 19283,
+        "outcome": "ok"
+      },
+      {
+        "status": 200,
+        "ms": 4447.769,
+        "bytes": 19283,
+        "outcome": "ok"
+      }
+    ]
+  }
+]

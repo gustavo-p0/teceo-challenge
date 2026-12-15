@@ -1,0 +1,20 @@
+{
+  "commit": "3ed6954 (hist\u00f3rico reescrito; ver manifesto)",
+  "rows": 50,
+  "count": 1000000,
+  "queries": [
+    {
+      "sql": "SELECT DISTINCT \"distinctAlias\".\"order_id\" AS \"ids_order_id\", \"distinctAlias\".\"order_id\" FROM (SELECT \"order\".\"id\" AS \"order_id\", \"order\".\"created_at\" AS \"order_created_at\", \"order\".\"updated_at\" AS \"order_updated_at\", \"order\".\"total\" AS \"order_total\", \"order\".\"status\" AS \"order_status\", \"order\".\"customer_id\" AS \"order_customer_id\", \"customer\".\"id\" AS \"customer_id\", \"customer\".\"created_at\" AS \"customer_created_at\", \"customer\".\"updated_at\" AS \"customer_updated_at\", \"customer\".\"name\" AS \"customer_name\", \"customer\".\"email\" AS \"customer_email\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\") \"distinctAlias\" ORDER BY \"distinctAlias\".\"order_id\" ASC, \"order_id\" ASC LIMIT 50"
+    },
+    {
+      "sql": "SELECT \"order\".\"id\" AS \"order_id\", \"order\".\"created_at\" AS \"order_created_at\", \"order\".\"updated_at\" AS \"order_updated_at\", \"order\".\"total\" AS \"order_total\", \"order\".\"status\" AS \"order_status\", \"order\".\"customer_id\" AS \"order_customer_id\", \"customer\".\"id\" AS \"customer_id\", \"customer\".\"created_at\" AS \"customer_created_at\", \"customer\".\"updated_at\" AS \"customer_updated_at\", \"customer\".\"name\" AS \"customer_name\", \"customer\".\"email\" AS \"customer_email\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\" WHERE \"order\".\"id\" IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50) ORDER BY \"order\".\"id\" ASC"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT(\"order\".\"id\")) AS \"cnt\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\""
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"order\".\"id\" AS \"order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"orders\" \"order\" ON \"order\".\"id\"=\"orderItem\".\"order_id\"  LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"order\".\"id\" IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50)"
+    }
+  ],
+  "plans": []
+}

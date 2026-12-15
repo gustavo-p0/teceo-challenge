@@ -1,0 +1,69 @@
+{
+  "route": "product-colors",
+  "limit": 10,
+  "observedTypes": {
+    "id": "string",
+    "createdAt": "string",
+    "updatedAt": "string",
+    "product": {
+      "id": "string",
+      "createdAt": "string",
+      "updatedAt": "string",
+      "name": "string",
+      "code": "string",
+      "description": "string",
+      "imageUrl": "string"
+    },
+    "color": {
+      "id": "string",
+      "createdAt": "string",
+      "updatedAt": "string",
+      "name": "string",
+      "code": "string",
+      "hexCode": "string"
+    },
+    "price": "number"
+  },
+  "samples": [
+    {
+      "scenario": "first",
+      "skip": 0,
+      "count": 6998638,
+      "rows": 10,
+      "ids": "5f3f1d3b86cb427be34baee493da6741ee66ebc8b5ebafc309985be337f01f96",
+      "response": "5e76e22f49a8678c616a1518c494f37cb486d1ccfb13db956fc04186aabf4472"
+    },
+    {
+      "scenario": "next",
+      "skip": 10,
+      "count": 6998638,
+      "rows": 10,
+      "ids": "ad2ba56f90f1b555272fdf01082fc4da291d33c1b140cd8b4b7a112e06b6531e",
+      "response": "afce149faf0606f33b827388b8fedd25d4c30429e18579fa94cc5548e01593c4"
+    },
+    {
+      "scenario": "empty",
+      "skip": 0,
+      "count": 0,
+      "rows": 0,
+      "ids": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "response": "2d89d22ece49414976a5b77bbbe54af051d791fbe060dee51b82f9b8dca2868a"
+    },
+    {
+      "scenario": "specific",
+      "skip": 0,
+      "count": 11,
+      "rows": 10,
+      "ids": "1dcb31b445aa18cd489c20e1deaaaa4092defaf1129d80aebf0296a31323e713",
+      "response": "e88c6dec24a751e0bd5e81991d3cef2bcc5eb5d6f8c310aaef89ed2beef28545"
+    },
+    {
+      "scenario": "short",
+      "skip": 0,
+      "count": 3279066,
+      "rows": 10,
+      "ids": "efb9694d430c808466c541ce7b1dbaf8f2481ee889d4139647000f257c326bbe",
+      "response": "97b6b3adbeb234cfbbd45707c326c6e69fc87c7ce4801556b87280711d2a7e3a"
+    }
+  ]
+}

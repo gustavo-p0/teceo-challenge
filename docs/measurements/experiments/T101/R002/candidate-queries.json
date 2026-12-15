@@ -1,0 +1,20 @@
+{
+  "commit": "e8978f0 (hist\u00f3rico reescrito; ver manifesto)",
+  "rows": 10,
+  "count": 6998638,
+  "queries": [
+    {
+      "sql": "SELECT DISTINCT \"distinctAlias\".\"productColor_id\" AS \"ids_productColor_id\", \"distinctAlias\".\"product_name\", \"distinctAlias\".\"productColor_id\" FROM (SELECT \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\", \"product\".\"id\" AS \"product_id\", \"product\".\"created_at\" AS \"product_created_at\", \"product\".\"updated_at\" AS \"product_updated_at\", \"product\".\"code\" AS \"product_code\", \"product\".\"name\" AS \"product_name\", \"product\".\"description\" AS \"product_description\", \"product\".\"image_url\" AS \"product_image_url\", \"color\".\"id\" AS \"color_id\", \"color\".\"created_at\" AS \"color_created_at\", \"color\".\"updated_at\" AS \"color_updated_at\", \"color\".\"code\" AS \"color_code\", \"color\".\"name\" AS \"color_name\", \"color\".\"hex_code\" AS \"color_hex_code\" FROM \"product_colors\" \"productColor\" LEFT JOIN \"products\" \"product\" ON \"product\".\"id\"=\"productColor\".\"product_id\"  LEFT JOIN \"colors\" \"color\" ON \"color\".\"id\"=\"productColor\".\"color_id\") \"distinctAlias\" ORDER BY \"distinctAlias\".\"product_name\" ASC, \"distinctAlias\".\"productColor_id\" ASC, \"productColor_id\" ASC LIMIT 10"
+    },
+    {
+      "sql": "SELECT \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\", \"product\".\"id\" AS \"product_id\", \"product\".\"created_at\" AS \"product_created_at\", \"product\".\"updated_at\" AS \"product_updated_at\", \"product\".\"code\" AS \"product_code\", \"product\".\"name\" AS \"product_name\", \"product\".\"description\" AS \"product_description\", \"product\".\"image_url\" AS \"product_image_url\", \"color\".\"id\" AS \"color_id\", \"color\".\"created_at\" AS \"color_created_at\", \"color\".\"updated_at\" AS \"color_updated_at\", \"color\".\"code\" AS \"color_code\", \"color\".\"name\" AS \"color_name\", \"color\".\"hex_code\" AS \"color_hex_code\" FROM \"product_colors\" \"productColor\" LEFT JOIN \"products\" \"product\" ON \"product\".\"id\"=\"productColor\".\"product_id\"  LEFT JOIN \"colors\" \"color\" ON \"color\".\"id\"=\"productColor\".\"color_id\" WHERE \"productColor\".\"id\" IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ORDER BY \"product\".\"name\" ASC, \"productColor\".\"id\" ASC"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT(\"productColor\".\"id\")) AS \"cnt\" FROM \"product_colors\" \"productColor\" LEFT JOIN \"products\" \"product\" ON \"product\".\"id\"=\"productColor\".\"product_id\"  LEFT JOIN \"colors\" \"color\" ON \"color\".\"id\"=\"productColor\".\"color_id\""
+    },
+    {
+      "sql": "SELECT \"sku\".\"product_color_id\" AS \"productColorId\", MIN(\"sku\".\"price\") AS \"price\" FROM \"skus\" \"sku\" WHERE \"sku\".\"product_color_id\" IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) GROUP BY \"sku\".\"product_color_id\""
+    }
+  ],
+  "plans": []
+}

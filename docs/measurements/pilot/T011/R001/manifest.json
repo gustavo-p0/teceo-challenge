@@ -1,0 +1,14 @@
+{
+  "test": "T011",
+  "run": "R001",
+  "questions": ["Q2"],
+  "hypotheses": ["H01", "H02", "H03", "H04", "H05"],
+  "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
+  "environment": "../../../../methodology/pilot.md",
+  "postgres": "17.5",
+  "dumpSha256": "450abc86be0c795639846b9c542e93656113145bc6971517c385ec0ef9a531ab",
+  "query": "inventory.sql",
+  "result": "inventory.json",
+  "conditions": "Após pg_restore e ANALYZE, sem alterações de esquema ou limpeza de cache.",
+  "limitations": "Contagem exata e inventário de índices públicos; não mede latência nem demonstra o plano escolhido."
+}

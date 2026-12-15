@@ -1,0 +1,15 @@
+{
+  "ids": 300,
+  "baselineMs": [
+    184.92,
+    100.169,
+    93.086
+  ],
+  "candidateMs": [
+    28.236,
+    11.043,
+    10.377
+  ],
+  "directSqlMs": 5.759,
+  "command": "UPDATE orders SET status = 'DRAFT' WHERE id IN (...)"
+}

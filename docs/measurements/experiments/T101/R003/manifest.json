@@ -1,0 +1,24 @@
+{
+  "test": "T101",
+  "run": "R003",
+  "questions": [
+    "Q1",
+    "Q2"
+  ],
+  "hypotheses": [
+    "H01"
+  ],
+  "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
+  "candidate": "vers\u00e3o final",
+  "environment": "../../../../methodology/pilot.md",
+  "database": "../../../../measurements/pilot/T011/R001/manifest.json",
+  "pilot": false,
+  "path": "/product-colors?skip=0&limit=10",
+  "timeoutMs": 90000,
+  "pairs": 3,
+  "warmup": 0,
+  "attempts": 1,
+  "cache": "Sem limpeza. Refer\u00eancia na porta 3000 e candidata na 3005, mesmo banco com os \u00edndices da migra\u00e7\u00e3o.",
+  "instrument": "script de coleta",
+  "limitations": "Descritiva: tr\u00eas chamadas por vers\u00e3o, sem aquecimento nem pareamento. A conclus\u00e3o populacional permanece inconclusiva."
+}

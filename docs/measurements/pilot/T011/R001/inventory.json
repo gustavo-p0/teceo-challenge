@@ -1,0 +1,25 @@
+{
+    "rows": {
+        "skus": 41991828,
+        "colors": 100,
+        "orders": 1000000,
+        "products": 2000000,
+        "customers": 1000000,
+        "migrations": 1,
+        "order_items": 3001669,
+        "product_sizes": 12000000,
+        "product_colors": 6998638
+    },
+    "indexes": [
+        "CREATE UNIQUE INDEX migrations_pkey ON public.migrations USING btree (id)",
+        "CREATE UNIQUE INDEX pk_colors ON public.colors USING btree (id)",
+        "CREATE UNIQUE INDEX pk_customers ON public.customers USING btree (id)",
+        "CREATE UNIQUE INDEX pk_order_items ON public.order_items USING btree (id)",
+        "CREATE UNIQUE INDEX pk_orders ON public.orders USING btree (id)",
+        "CREATE UNIQUE INDEX pk_product_colors ON public.product_colors USING btree (id)",
+        "CREATE UNIQUE INDEX pk_product_sizes ON public.product_sizes USING btree (id)",
+        "CREATE UNIQUE INDEX pk_products ON public.products USING btree (id)",
+        "CREATE UNIQUE INDEX pk_skus ON public.skus USING btree (id)",
+        "CREATE UNIQUE INDEX uk_skus ON public.skus USING btree (product_color_id, product_size_id)"
+    ]
+}

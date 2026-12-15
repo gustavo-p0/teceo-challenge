@@ -1,0 +1,645 @@
+{
+  "rows": 50,
+  "count": 1000000,
+  "queries": [
+    {
+      "sql": "SELECT DISTINCT \"distinctAlias\".\"order_id\" AS \"ids_order_id\", \"distinctAlias\".\"order_id\" FROM (SELECT \"order\".\"id\" AS \"order_id\", \"order\".\"created_at\" AS \"order_created_at\", \"order\".\"updated_at\" AS \"order_updated_at\", \"order\".\"total\" AS \"order_total\", \"order\".\"status\" AS \"order_status\", \"order\".\"customer_id\" AS \"order_customer_id\", \"customer\".\"id\" AS \"customer_id\", \"customer\".\"created_at\" AS \"customer_created_at\", \"customer\".\"updated_at\" AS \"customer_updated_at\", \"customer\".\"name\" AS \"customer_name\", \"customer\".\"email\" AS \"customer_email\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\") \"distinctAlias\" ORDER BY \"distinctAlias\".\"order_id\" ASC, \"order_id\" ASC LIMIT 50"
+    },
+    {
+      "sql": "SELECT \"order\".\"id\" AS \"order_id\", \"order\".\"created_at\" AS \"order_created_at\", \"order\".\"updated_at\" AS \"order_updated_at\", \"order\".\"total\" AS \"order_total\", \"order\".\"status\" AS \"order_status\", \"order\".\"customer_id\" AS \"order_customer_id\", \"customer\".\"id\" AS \"customer_id\", \"customer\".\"created_at\" AS \"customer_created_at\", \"customer\".\"updated_at\" AS \"customer_updated_at\", \"customer\".\"name\" AS \"customer_name\", \"customer\".\"email\" AS \"customer_email\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\" WHERE \"order\".\"id\" IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50) ORDER BY \"order\".\"id\" ASC"
+    },
+    {
+      "sql": "SELECT COUNT(DISTINCT(\"order\".\"id\")) AS \"cnt\" FROM \"orders\" \"order\" LEFT JOIN \"customers\" \"customer\" ON \"customer\".\"id\"=\"order\".\"customer_id\""
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    },
+    {
+      "sql": "SELECT \"orderItem\".\"id\" AS \"orderItem_id\", \"orderItem\".\"created_at\" AS \"orderItem_created_at\", \"orderItem\".\"updated_at\" AS \"orderItem_updated_at\", \"orderItem\".\"quantity\" AS \"orderItem_quantity\", \"orderItem\".\"sku_id\" AS \"orderItem_sku_id\", \"orderItem\".\"order_id\" AS \"orderItem_order_id\", \"sku\".\"id\" AS \"sku_id\", \"sku\".\"created_at\" AS \"sku_created_at\", \"sku\".\"updated_at\" AS \"sku_updated_at\", \"sku\".\"price\" AS \"sku_price\", \"sku\".\"product_color_id\" AS \"sku_product_color_id\", \"sku\".\"product_size_id\" AS \"sku_product_size_id\", \"productColor\".\"id\" AS \"productColor_id\", \"productColor\".\"created_at\" AS \"productColor_created_at\", \"productColor\".\"updated_at\" AS \"productColor_updated_at\", \"productColor\".\"product_id\" AS \"productColor_product_id\", \"productColor\".\"color_id\" AS \"productColor_color_id\" FROM \"order_items\" \"orderItem\" LEFT JOIN \"skus\" \"sku\" ON \"sku\".\"id\"=\"orderItem\".\"sku_id\"  LEFT JOIN \"product_colors\" \"productColor\" ON \"productColor\".\"id\"=\"sku\".\"product_color_id\" WHERE \"orderItem\".\"order_id\" = $1"
+    }
+  ],
+  "plans": [
+    {
+      "index": 0,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 0.42,
+          "Total Cost": 4.36,
+          "Plan Rows": 50,
+          "Plan Width": 32,
+          "Actual Startup Time": 0.024,
+          "Actual Total Time": 0.142,
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 52,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Unique",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 0.42,
+              "Total Cost": 78608.42,
+              "Plan Rows": 1000000,
+              "Plan Width": 32,
+              "Actual Startup Time": 0.023,
+              "Actual Total Time": 0.137,
+              "Actual Rows": 50,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 52,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "pk_orders",
+                  "Relation Name": "orders",
+                  "Alias": "order",
+                  "Startup Cost": 0.42,
+                  "Total Cost": 76108.42,
+                  "Plan Rows": 1000000,
+                  "Plan Width": 32,
+                  "Actual Startup Time": 0.022,
+                  "Actual Total Time": 0.127,
+                  "Actual Rows": 50,
+                  "Actual Loops": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 52,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.054,
+        "Triggers": [],
+        "Execution Time": 0.155
+      }
+    },
+    {
+      "index": 1,
+      "plan": {
+        "Plan": {
+          "Node Type": "Nested Loop",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Left",
+          "Startup Cost": 0.85,
+          "Total Cost": 844.25,
+          "Plan Rows": 50,
+          "Plan Width": 126,
+          "Actual Startup Time": 0.038,
+          "Actual Total Time": 0.369,
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Inner Unique": true,
+          "Shared Hit Blocks": 135,
+          "Shared Read Blocks": 117,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "pk_orders",
+              "Relation Name": "orders",
+              "Alias": "order",
+              "Startup Cost": 0.42,
+              "Total Cost": 422.12,
+              "Plan Rows": 50,
+              "Plan Width": 58,
+              "Actual Startup Time": 0.022,
+              "Actual Total Time": 0.043,
+              "Actual Rows": 50,
+              "Actual Loops": 1,
+              "Index Cond": "(id = ANY ('?'::uuid[]))",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 52,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "pk_customers",
+              "Relation Name": "customers",
+              "Alias": "customer",
+              "Startup Cost": 0.42,
+              "Total Cost": 8.44,
+              "Plan Rows": 1,
+              "Plan Width": 68,
+              "Actual Startup Time": 0.006,
+              "Actual Total Time": 0.006,
+              "Actual Rows": 1,
+              "Actual Loops": 50,
+              "Index Cond": "(id = \"order\".customer_id)",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 83,
+              "Shared Read Blocks": 117,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 2,
+          "Shared Read Blocks": 8,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.141,
+        "Triggers": [],
+        "Execution Time": 0.387
+      }
+    },
+    {
+      "index": 2,
+      "plan": {
+        "Plan": {
+          "Node Type": "Aggregate",
+          "Strategy": "Plain",
+          "Partial Mode": "Simple",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 78608.42,
+          "Total Cost": 78608.43,
+          "Plan Rows": 1,
+          "Plan Width": 8,
+          "Actual Startup Time": 922.315,
+          "Actual Total Time": 922.316,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 988955,
+          "Shared Read Blocks": 14797,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "pk_orders",
+              "Relation Name": "orders",
+              "Alias": "order",
+              "Startup Cost": 0.42,
+              "Total Cost": 76108.42,
+              "Plan Rows": 1000000,
+              "Plan Width": 16,
+              "Actual Startup Time": 0.012,
+              "Actual Total Time": 821.939,
+              "Actual Rows": 1000000,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 988955,
+              "Shared Read Blocks": 14797,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.026,
+        "Triggers": [],
+        "Execution Time": 922.336
+      }
+    },
+    {
+      "index": 3,
+      "plan": {
+        "Plan": {
+          "Node Type": "Gather",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1001,
+          "Total Cost": 53726.69,
+          "Plan Rows": 5,
+          "Plan Width": 203,
+          "Actual Startup Time": 27.29,
+          "Actual Total Time": 63.137,
+          "Actual Rows": 2,
+          "Actual Loops": 1,
+          "Workers Planned": 2,
+          "Workers Launched": 2,
+          "Single Copy": false,
+          "Shared Hit Blocks": 746,
+          "Shared Read Blocks": 36344,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Left",
+              "Startup Cost": 1,
+              "Total Cost": 52726.19,
+              "Plan Rows": 2,
+              "Plan Width": 203,
+              "Actual Startup Time": 47.493,
+              "Actual Total Time": 58.908,
+              "Actual Rows": 1,
+              "Actual Loops": 3,
+              "Inner Unique": true,
+              "Shared Hit Blocks": 746,
+              "Shared Read Blocks": 36344,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [],
+              "Plans": [
+                {
+                  "Node Type": "Nested Loop",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Join Type": "Left",
+                  "Startup Cost": 0.56,
+                  "Total Cost": 52721.95,
+                  "Plan Rows": 2,
+                  "Plan Width": 139,
+                  "Actual Startup Time": 47.486,
+                  "Actual Total Time": 58.897,
+                  "Actual Rows": 1,
+                  "Actual Loops": 3,
+                  "Inner Unique": true,
+                  "Shared Hit Blocks": 743,
+                  "Shared Read Blocks": 36339,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": [],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": true,
+                      "Async Capable": false,
+                      "Relation Name": "order_items",
+                      "Alias": "orderItem",
+                      "Startup Cost": 0,
+                      "Total Cost": 52704.79,
+                      "Plan Rows": 2,
+                      "Plan Width": 69,
+                      "Actual Startup Time": 47.475,
+                      "Actual Total Time": 58.881,
+                      "Actual Rows": 1,
+                      "Actual Loops": 3,
+                      "Filter": "(order_id = '?'::uuid)",
+                      "Rows Removed by Filter": 1000556,
+                      "Shared Hit Blocks": 739,
+                      "Shared Read Blocks": 36333,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Workers": []
+                    },
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Inner",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "pk_skus",
+                      "Relation Name": "skus",
+                      "Alias": "sku",
+                      "Startup Cost": 0.56,
+                      "Total Cost": 8.58,
+                      "Plan Rows": 1,
+                      "Plan Width": 70,
+                      "Actual Startup Time": 0.02,
+                      "Actual Total Time": 0.02,
+                      "Actual Rows": 1,
+                      "Actual Loops": 2,
+                      "Index Cond": "(id = \"orderItem\".sku_id)",
+                      "Rows Removed by Index Recheck": 0,
+                      "Shared Hit Blocks": 4,
+                      "Shared Read Blocks": 6,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Workers": []
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "pk_product_colors",
+                  "Relation Name": "product_colors",
+                  "Alias": "productColor",
+                  "Startup Cost": 0.43,
+                  "Total Cost": 2.12,
+                  "Plan Rows": 1,
+                  "Plan Width": 64,
+                  "Actual Startup Time": 0.013,
+                  "Actual Total Time": 0.014,
+                  "Actual Rows": 1,
+                  "Actual Loops": 2,
+                  "Index Cond": "(id = sku.product_color_id)",
+                  "Rows Removed by Index Recheck": 0,
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 5,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": []
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 40,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.371,
+        "Triggers": [],
+        "Execution Time": 63.184
+      }
+    }
+  ]
+}

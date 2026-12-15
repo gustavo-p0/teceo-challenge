@@ -1,0 +1,12 @@
+yarn run v1.22.22
+$ jest --config ./test/jest-e2e.json --runInBand
+PASS test/product-colors.e2e-spec.ts (22.726 s)
+PASS test/orders.e2e-spec.ts (10.904 s)
+PASS test/app.e2e-spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        34.102 s, estimated 38 s
+Ran all test suites.
+Done in 34.81s.

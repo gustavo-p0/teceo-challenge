@@ -1,0 +1,50 @@
+{
+  "coldMs": 30124.400000002235,
+  "warmMs": 60.5,
+  "completedBeforeDisplay": 0,
+  "revalidationMs": 82717.69999999925,
+  "requests": [
+    {
+      "skip": 0,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "skip": 10,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6159
+    },
+    {
+      "skip": 20,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6055
+    },
+    {
+      "skip": 0,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6175
+    },
+    {
+      "skip": 10,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6159
+    },
+    {
+      "skip": 20,
+      "filtered": false,
+      "status": 200,
+      "bytes": 6055
+    },
+    {
+      "skip": 0,
+      "filtered": true,
+      "status": 200,
+      "bytes": 21
+    }
+  ]
+}

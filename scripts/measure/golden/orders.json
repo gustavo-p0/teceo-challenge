@@ -1,0 +1,70 @@
+{
+  "route": "orders",
+  "limit": 50,
+  "observedTypes": {
+    "id": "string",
+    "status": "string",
+    "customer": {
+      "id": "string",
+      "createdAt": "string",
+      "updatedAt": "string",
+      "name": "string",
+      "email": "string"
+    },
+    "totalValue": "number",
+    "totalQuantity": "number",
+    "totalProductColors": "number",
+    "averageValuePerUnit": "number",
+    "averageValuePerProductColor": "number"
+  },
+  "samples": [
+    {
+      "scenario": "first",
+      "skip": 0,
+      "count": 1000000,
+      "rows": 50,
+      "ids": "2a89dd36d8182bd4f94821a6429d57065354b76e57511b4ec2b7c0bfbf35eb6a",
+      "response": "1e4471333dbe9555a91a18a62bb4208e93dbab4a55cbcac930d637d37fe4c20c"
+    },
+    {
+      "scenario": "next",
+      "skip": 50,
+      "count": 1000000,
+      "rows": 50,
+      "ids": "b35ddff1f350223be218836433c089d4e8ae6c7d927f1d4372b6aea902ffb9f3",
+      "response": "9e95ebfe98b2eebed26da0864781e30200fca6e3d8ca5e93ee15558312acd4f1"
+    },
+    {
+      "scenario": "empty",
+      "skip": 0,
+      "count": 0,
+      "rows": 0,
+      "ids": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "response": "2d89d22ece49414976a5b77bbbe54af051d791fbe060dee51b82f9b8dca2868a"
+    },
+    {
+      "scenario": "specific",
+      "skip": 0,
+      "count": 12,
+      "rows": 12,
+      "ids": "fd4a70a30f8cbdad1b767c950515e3f0bb7fc1d0db07d7124118c9af450d4929",
+      "response": "a749a4237c1a3929910ccba137b384e6bb8291e819d12636ec3a841e778dfee9"
+    },
+    {
+      "scenario": "short",
+      "skip": 0,
+      "count": 1000000,
+      "rows": 50,
+      "ids": "2a89dd36d8182bd4f94821a6429d57065354b76e57511b4ec2b7c0bfbf35eb6a",
+      "response": "1e4471333dbe9555a91a18a62bb4208e93dbab4a55cbcac930d637d37fe4c20c"
+    },
+    {
+      "scenario": "name",
+      "skip": 0,
+      "count": 11776,
+      "rows": 50,
+      "ids": "91298dd7cba307d8e5fad7d8ad85e920557d0b6316f771a6c70807b6e45d9c5a",
+      "response": "54eff2dfdcad79f3fc2f31ee15d90bac69f3f7f28bef159dfa5cf42adf11a2b6"
+    }
+  ]
+}

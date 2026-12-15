@@ -1,0 +1,17 @@
+{
+  "test": "T110",
+  "run": "R001",
+  "questions": [
+    "Q1",
+    "Q5"
+  ],
+  "controls": [
+    "pagina\u00e7\u00e3o"
+  ],
+  "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
+  "candidate": "fim da lista pelo count (T110/R001)",
+  "environment": "../../../../methodology/pilot.md",
+  "script": "scripts/measure/browser.mjs (modos original e pagination)",
+  "cases": "0, 1, L\u22121, L, L+1 e 2L registros, com L = 10 (cat\u00e1logo) e L = 50 (pedidos)",
+  "limitations": "Respostas simuladas na rede do navegador; mede requisi\u00e7\u00f5es, n\u00e3o lat\u00eancia. A refer\u00eancia roda na porta 4173 e a candidata na 4174."
+}

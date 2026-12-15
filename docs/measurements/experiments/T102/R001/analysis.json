@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "attempts": 20,
+    "errors": 0,
+    "timeouts": 0,
+    "p95": 6707.167,
+    "maxShiftPercent": 14.736907549789638
+  },
+  "candidate": {
+    "attempts": 20,
+    "errors": 0,
+    "timeouts": 0,
+    "p95": 1074.447,
+    "maxShiftPercent": 42.77409681445432
+  },
+  "seed": 8954,
+  "reduction": 83.98061357351024,
+  "interval": [
+    83.23300755393085,
+    90.92135467686295
+  ]
+}

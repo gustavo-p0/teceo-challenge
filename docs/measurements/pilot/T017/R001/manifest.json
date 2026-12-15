@@ -1,0 +1,17 @@
+{
+  "test": "T017",
+  "run": "R001",
+  "questions": [
+    "Q6"
+  ],
+  "hypotheses": [
+    "H09"
+  ],
+  "baseline": "0a36d304fd90deb65a8c2a20d51f455e6363a54a",
+  "environment": "../../../../methodology/pilot.md",
+  "database": "../../../../measurements/pilot/T011/R001/manifest.json",
+  "pilot": true,
+  "script": "node scripts/measure/cache.mjs",
+  "cache": "Novo contexto; três páginas reais, retorno com e sem troca do termo",
+  "limitations": "Um percurso. Marcos visuais aproximados por DOM e dois quadros; bytes do corpo pelo Content-Length. Não houve alteração de preço."
+}
